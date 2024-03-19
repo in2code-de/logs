@@ -27,7 +27,7 @@
         "typo3/cms-core": "^12.4"
     },
     "config": {
-        "vendor-dir": ".Build/vendor",
+        "vendor-dir": ".project/typo3/vendor",
         "sort-packages": true,
         "allow-plugins": {
             "typo3/class-alias-loader": true,
@@ -40,8 +40,7 @@
         },
         "typo3/cms": {
             "extension-key": "logs",
-            "cms-package-dir": "{$vendor-dir}/typo3/cms",
-            "web-dir": ".Build/Web"
+            "web-dir": ".project/typo3/public"
         }
     },
     "require-dev": {
@@ -49,12 +48,6 @@
         "typo3/cms-lowlevel": "^12.4",
         "typo3/minimal": "^12.4",
         "typo3/testing-framework": "^8.0"
-    },
-    "scripts": {
-        "post-autoload-dump": [
-            "mkdir -p .Build/Web/typo3conf/ext",
-            "ln -snf ../../../../ .Build/Web/typo3conf/ext/logs"
-        ]
     },
     "repositories": [
         {
