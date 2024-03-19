@@ -18,6 +18,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 use function rand;
+use function random_int;
 use function sprintf;
 
 class ModuleController extends ActionController implements LoggerAwareInterface
@@ -64,7 +65,7 @@ class ModuleController extends ActionController implements LoggerAwareInterface
         $generator = Factory::create('en');
         for ($i = 0; $i < $count; $i++) {
             $data = $this->generateRandomData($generator);
-            $this->logger->log(rand(0, 7), $generator->realTextBetween(16), $data);
+            $this->logger->log(rand(0, 7), $generator->paragraphs(random_int(0, 3), true), $data);
         }
         $this->addFlashMessage(sprintf('Created %d dummy log entries', $count));
         $uri = $this->uriBuilder->uriFor('index');
@@ -85,7 +86,7 @@ class ModuleController extends ActionController implements LoggerAwareInterface
         $generator = Factory::create('en');
         for ($i = 0; $i < $count; $i++) {
             $data = $this->generateRandomData($generator);
-            $logger->notice($generator->realTextBetween(16), $data);
+            $logger->notice($generator->paragraphs(random_int(0, 3), true), $data);
         }
         $this->addFlashMessage(sprintf('Created %d dummy deprecations', $count));
         $uri = $this->uriBuilder->uriFor('index');
