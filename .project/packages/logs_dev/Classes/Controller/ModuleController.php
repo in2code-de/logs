@@ -65,7 +65,7 @@ class ModuleController extends ActionController implements LoggerAwareInterface
         $generator = Factory::create('en');
         for ($i = 0; $i < $count; $i++) {
             $data = $this->generateRandomData($generator);
-            $this->logger->log(rand(0, 7), $generator->paragraphs(random_int(0, 3), true), $data);
+            $this->logger->log(rand(0, 7), $generator->paragraphs(random_int(1, 3), true), $data);
         }
         $this->addFlashMessage(sprintf('Created %d dummy log entries', $count));
         $uri = $this->uriBuilder->uriFor('index');
@@ -86,7 +86,7 @@ class ModuleController extends ActionController implements LoggerAwareInterface
         $generator = Factory::create('en');
         for ($i = 0; $i < $count; $i++) {
             $data = $this->generateRandomData($generator);
-            $logger->notice($generator->paragraphs(random_int(0, 3), true), $data);
+            $logger->notice($generator->paragraphs(random_int(1, 3), true), $data);
         }
         $this->addFlashMessage(sprintf('Created %d dummy deprecations', $count));
         $uri = $this->uriBuilder->uriFor('index');
