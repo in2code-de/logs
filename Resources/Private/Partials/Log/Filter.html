@@ -38,6 +38,12 @@
 					</label>
 					<f:form.select property="level" options="{filter.logLevels}" id="tx_logs_filter_level" class="form-select form-control-adapt" />
 				</div>
+				<div class="form-group col-sm-6">
+					<label for="tx_logs_filter_writers">
+						<f:translate extensionName="logs" key="filter.writers">writers</f:translate>
+					</label>
+					<f:form.select property="writers" options="{filter.availableWriterOptions}" id="tx_logs_filter_writers" class="form-control form-control-adapt" multiple="1"  />
+				</div>
 			</div>
 		</fieldset>
 		<fieldset class="form-section">

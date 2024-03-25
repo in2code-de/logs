@@ -32,6 +32,9 @@
 			<trans-unit id="filter.level">
 				<source>Level</source>
 			</trans-unit>
+			<trans-unit id="filter.writers">
+				<source>Writers</source>
+			</trans-unit>
 			<trans-unit id="filter.message">
 				<source>Message</source>
 			</trans-unit>

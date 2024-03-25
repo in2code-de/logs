@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CoStack\Logs\Domain\Model;
 
+use CoStack\Logs\Domain\Collection\Writers;
 use Psr\Log\LogLevel;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -11,6 +12,10 @@ class Filter
 {
     public const SORTING_DESC = 'DESC';
     public const SORTING_ASC = 'ASC';
+    public array $results = [];
+    protected ?Writers $availableWriters = null;
+    /** @var array<string> */
+    protected array $writers = [];
     protected string $requestId = '';
     protected string $level = LogLevel::NOTICE;
     protected ?int $fromTime = null;
@@ -21,6 +26,48 @@ class Filter
     protected int $limit = 150;
     protected string $orderField = Log::FIELD_TIME_MICRO;
     protected string $orderDirection = self::SORTING_DESC;
+
+    /**
+     * @noinspection PhpUnused Required by Fluid to get property
+     */
+    public function getAvailableWriters(): Writers
+    {
+        return $this->availableWriters;
+    }
+
+    public function setAvailableWriters(Writers $availableWriters): void
+    {
+        $this->availableWriters = $availableWriters;
+    }
+
+    public function getAvailableWriterOptions(): array
+    {
+        $options = [];
+        foreach ($this->availableWriters->getWriters() as $writer) {
+            if (!$writer->isDisabled && !$writer->isDeprecationLogger) {
+                $options[$writer->uniqueIdentifier] = $writer->getHumanReadable();
+            }
+        }
+        return $options;
+    }
+
+    /**
+     * @noinspection PhpUnused Required by Fluid to get property
+     * @return array<string>
+     */
+    public function getWriters(): array
+    {
+        return $this->writers;
+    }
+
+    /**
+     * @noinspection PhpUnused Required by Extbase to set property
+     * @param array<string> $writers
+     */
+    public function setWriters(array $writers): void
+    {
+        $this->writers = $writers;
+    }
 
     public function getRequestId(): string
     {

@@ -8,10 +8,12 @@ use CoStack\Logs\Log\Eraser\DatabaseEraser;
 use CoStack\Logs\Log\Eraser\Eraser;
 use CoStack\Logs\Log\Eraser\EraserCollection;
 use CoStack\Logs\Log\Reader\DatabaseReader;
+use CoStack\Logs\Log\Reader\FileReader;
 use CoStack\Logs\Log\Reader\Reader;
 use CoStack\Logs\Log\Reader\ReaderCollection;
 use JsonException;
 use TYPO3\CMS\Core\Log\Writer\DatabaseWriter;
+use TYPO3\CMS\Core\Log\Writer\FileWriter;
 use TYPO3\CMS\Core\Log\Writer\WriterInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -32,6 +34,7 @@ class CollectionFactory
     ];
     protected const WRITER_READER_MAPPING = [
         DatabaseWriter::class => DatabaseReader::class,
+        FileWriter::class => FileReader::class,
     ];
 
     /**
@@ -63,6 +66,13 @@ class CollectionFactory
         $objects = [];
 
         foreach ($this->getFlatWriterConfiguration($customConfiguration) as $writer) {
+            if (
+                FileWriter::class === $writer['class']
+                && 'deprecations' === ($writer['options']['logFileInfix'] ?? null)
+            ) {
+                // Skip deprecation file writer.
+                continue;
+            }
             $class = $mapping[$writer['class']] ?? null;
             if (null !== $class) {
                 $key = $this->getUniqueConfigKey($class, $writer['options']);

@@ -5,24 +5,32 @@ declare(strict_types=1);
 namespace CoStack\Logs\Controller;
 
 use CoStack\Logs\Domain\Model\Filter;
+use CoStack\Logs\Factory\LogReaderFactory;
 use CoStack\Logs\Log\Reader\ReaderCollection;
+use CoStack\Logs\Service\LoggingConfigurationService;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
 
+use function array_values;
+
 class LogReadingController extends ActionController
 {
     use ModuleTemplate;
 
-    protected ReaderCollection $readerCollection;
+    protected LoggingConfigurationService $loggingConfigurationService;
 
-    /**
-     * @noinspection PhpUnused DI
-     */
-    public function injectReaderCollection(ReaderCollection $readerCollection): void
+    protected LogReaderFactory $logReaderFactory;
+
+    public function injectLoggingConfigurationService(LoggingConfigurationService $loggingConfigurationService): void
     {
-        $this->readerCollection = $readerCollection;
+        $this->loggingConfigurationService = $loggingConfigurationService;
+    }
+
+    public function injectLogReaderFactory(LogReaderFactory $logReaderFactory): void
+    {
+        $this->logReaderFactory = $logReaderFactory;
     }
 
     /**
@@ -52,11 +60,19 @@ class LogReadingController extends ActionController
     public function filterAction(?Filter $filter = null): ResponseInterface
     {
         $filter = $filter ?? new Filter();
+        $writers = $this->loggingConfigurationService->getWriters();
+        $filter->setAvailableWriters($writers);
 
-        $logs = $this->readerCollection->findByFilter($filter);
+        $readers = [];
+        foreach ($filter->getWriters() as $writer) {
+            $readers[] = $this->logReaderFactory->fromWriter($writers->get($writer));
+        }
+        $readers = new ReaderCollection($readers);
+        $logs = $readers->findByFilter($filter);
+
+        $filter->results = $logs;
 
         $this->view->assign('filter', $filter);
-        $this->view->assign('logs', $logs);
 
         return $this->htmlResponse();
     }
