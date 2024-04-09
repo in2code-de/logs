@@ -13,7 +13,7 @@ use Psr\Log\LogLevel;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Log\LogManager;
-use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
@@ -36,9 +36,8 @@ class ModuleController extends ActionController implements LoggerAwareInterface
         LogLevel::ALERT,
         LogLevel::EMERGENCY,
     ];
-    public function __construct(private ModuleTemplateFactory $moduleTemplateFactory)
-    {
-    }
+
+    public function __construct(private readonly ModuleTemplateFactory $moduleTemplateFactory) {}
 
     /**
      * @noinspection PhpUnused Plugin action called by Extbase
@@ -48,13 +47,12 @@ class ModuleController extends ActionController implements LoggerAwareInterface
         $logger = GeneralUtility::makeInstance(LogManager::class)->getLogger('TYPO3.CMS.deprecations');
         $deprecationLoggingEnabled = !empty($logger->getWriters());
         if (!$deprecationLoggingEnabled) {
-            $this->addFlashMessage(self::ENABLE_DEPRECATION_LOGGER_MESSAGE, '', AbstractMessage::INFO);
+            $this->addFlashMessage(self::ENABLE_DEPRECATION_LOGGER_MESSAGE, '', ContextualFeedbackSeverity::INFO);
         }
-        $this->view->assign('deprecationLoggingEnabled', $deprecationLoggingEnabled);
 
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($moduleTemplate->renderContent());
+        $moduleTemplate->assign('deprecationLoggingEnabled', $deprecationLoggingEnabled);
+        return $moduleTemplate->renderResponse();
     }
 
     /**
@@ -79,14 +77,19 @@ class ModuleController extends ActionController implements LoggerAwareInterface
     {
         $logger = GeneralUtility::makeInstance(LogManager::class)->getLogger('TYPO3.CMS.deprecations');
         if (empty($logger->getWriters())) {
-            $this->addFlashMessage(self::ENABLE_DEPRECATION_LOGGER_MESSAGE, '', AbstractMessage::ERROR);
+            $this->addFlashMessage(self::ENABLE_DEPRECATION_LOGGER_MESSAGE, '', ContextualFeedbackSeverity::ERROR);
             $uri = $this->uriBuilder->uriFor('index');
             return new RedirectResponse($uri);
         }
         $generator = Factory::create('en');
         for ($i = 0; $i < $count; $i++) {
             $data = $this->generateRandomData($generator);
-            $logger->notice($generator->paragraphs(random_int(1, 3), true), $data);
+            if (random_int(1, 100) > 95) {
+                $message = $generator->paragraphs(random_int(1, 3), true);
+            } else {
+                $message = $generator->text(random_int(20, 50));
+            }
+            $logger->notice($message, $data);
         }
         $this->addFlashMessage(sprintf('Created %d dummy deprecations', $count));
         $uri = $this->uriBuilder->uriFor('index');
@@ -97,8 +100,8 @@ class ModuleController extends ActionController implements LoggerAwareInterface
     {
         $data = [];
 
-        // 33% empty data
-        if (rand(0, 2) === 0) {
+        // 80% empty data
+        if (random_int(1, 100) <= 80) {
             return $data;
         }
 

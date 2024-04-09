@@ -9,8 +9,8 @@
 			<div class="row">
 				<f:render partial="Log/Filter/Fields/Input" arguments="{label: 'filter.request_id', property: 'requestId'}" />
 				<f:render partial="Log/Filter/Fields/Input" arguments="{label: 'filter.component', property: 'component'}" />
-				<f:render partial="Log/Filter/Fields/DateTime" arguments="{label: 'filter.from_time', property: 'fromTime'}" />
-				<f:render partial="Log/Filter/Fields/DateTime" arguments="{label: 'filter.to_time', property: 'toTime'}" />
+				<f:render partial="Log/Filter/Fields/DateTime" arguments="{label: 'filter.from_time', property: 'fromTime', object: filter, objectName: 'filter'}" />
+				<f:render partial="Log/Filter/Fields/DateTime" arguments="{label: 'filter.to_time', property: 'toTime', object: filter, objectName: 'filter'}" />
 			</div>
 		</fieldset>
 		<fieldset class="form-section">

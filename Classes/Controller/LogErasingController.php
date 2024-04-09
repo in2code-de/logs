@@ -31,7 +31,7 @@ class LogErasingController extends ActionController
         float $timeMicro,
         string $component,
         int $level,
-        string $message
+        string $message,
     ): RedirectResponse {
         $log = new Log($requestId, $timeMicro, $component, $level, $message, []);
         $deletedCount = $this->eraserCollection->delete($log);

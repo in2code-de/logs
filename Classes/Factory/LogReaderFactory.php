@@ -12,6 +12,8 @@ use TYPO3\CMS\Core\Log\Writer\DatabaseWriter;
 use TYPO3\CMS\Core\Log\Writer\FileWriter;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
+use function implode;
+
 class LogReaderFactory
 {
     protected const MAP = [
@@ -26,9 +28,8 @@ class LogReaderFactory
         }
         $readerClass = self::MAP[$writer->class] ?? null;
         if ($readerClass) {
-            $writer = GeneralUtility::makeInstance($writer->class, $writer->config);
-            $readerObject = GeneralUtility::makeInstance($readerClass, $writer);
-            return $readerObject;
+            $logWriter = GeneralUtility::makeInstance($writer->class, $writer->config);
+            return GeneralUtility::makeInstance($readerClass, $logWriter, implode('.', $writer->path));
         }
         return null;
     }

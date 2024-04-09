@@ -10,7 +10,6 @@ use TYPO3\CMS\Core\Log\LogLevel;
 
 use function date_default_timezone_get;
 use function sprintf;
-use function strpos;
 
 class Log
 {
@@ -27,16 +26,15 @@ class Log
         public string $component,
         public int $level,
         public string $message,
-        public ?array $data
-    ) {
-    }
+        public ?array $data,
+    ) {}
 
     /**
      * @noinspection PhpUnused Used in Partials/Log/List.html
      */
     public function getTimeMicroFormatted(): string
     {
-        $timeMicro = (string)$this->timeMicro;
+        $timeMicro = (string) $this->timeMicro;
         if (str_contains($timeMicro, '.')) {
             $dateTime = DateTime::createFromFormat('U.u', $timeMicro);
         } elseif (str_contains($timeMicro, ' ')) {
@@ -50,7 +48,7 @@ class Log
         return sprintf(
             '<span title="Timezone: %s">%s</span>',
             $timezoneIdentifier,
-            $dateTime->format('Y-m-d H:i:s.u')
+            $dateTime->format('Y-m-d H:i:s.u'),
         );
     }
 

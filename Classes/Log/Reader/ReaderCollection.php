@@ -19,9 +19,7 @@ class ReaderCollection
     /**
      * @param array<Reader> $readers
      */
-    public function __construct(protected array $readers)
-    {
-    }
+    public function __construct(protected array $readers) {}
 
     /**
      * @return array<Log>
@@ -39,8 +37,10 @@ class ReaderCollection
 
         usort(
             $logs,
-            static fn(Log $left, Log $right) =>
-                $direction * strcmp((string)$right->{$orderField}, (string)$left->{$orderField})
+            static fn(Log $left, Log $right): int => $direction * strcmp(
+                    (string) $right->{$orderField},
+                    (string) $left->{$orderField},
+                ),
         );
         return array_slice($logs, 0, $filter->getLimit());
     }

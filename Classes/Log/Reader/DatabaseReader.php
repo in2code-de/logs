@@ -8,14 +8,13 @@ use CoStack\Logs\Domain\Model\Filter;
 use CoStack\Logs\Domain\Model\Log;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Result;
-use PDO;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Log\LogLevel;
 use TYPO3\CMS\Core\Log\Writer\DatabaseWriter;
+use TYPO3\CMS\Core\Log\Writer\WriterInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-use function array_map;
 use function json_decode;
 use function strlen;
 use function substr;
@@ -33,9 +32,9 @@ class DatabaseReader implements Reader
     protected string $table = '';
     protected ?Connection $connection = null;
 
-    public function __construct(DatabaseWriter $writer)
+    public function __construct(WriterInterface|DatabaseWriter $logWriter, public readonly string $componentPrefix)
     {
-        $this->table = $writer->getLogTable();
+        $this->table = $logWriter->getLogTable();
         $this->connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($this->table);
     }
 
@@ -52,10 +51,7 @@ class DatabaseReader implements Reader
         $query = $this->connection->createQueryBuilder();
         $query->getRestrictions()->removeAll();
 
-        $quote = function (string $field) use ($query): string {
-            return $query->quoteIdentifier($field);
-        };
-        $selectFields = array_map($quote, $this->selectFields);
+        $selectFields = $query->quoteIdentifiers($this->selectFields);
 
         if (!$filter->isFullMessage()) {
             $selectFields[4] = 'CONCAT(LEFT(' . $selectFields[4] . ' , 120), "...") as message';
@@ -68,7 +64,9 @@ class DatabaseReader implements Reader
         $query->from($this->table);
 
         $logLevel = LogLevel::normalizeLevel($filter->getLevel());
-        $query->where($query->expr()->lte(Log::FIELD_LEVEL, $query->createNamedParameter($logLevel, PDO::PARAM_INT)));
+        $query->where(
+            $query->expr()->lte(Log::FIELD_LEVEL, $query->createNamedParameter($logLevel, Connection::PARAM_INT)),
+        );
         $query->andWhere($query->expr()->isNotNull(Log::FIELD_MESSAGE));
 
         $requestId = $filter->getRequestId();
@@ -83,16 +81,40 @@ class DatabaseReader implements Reader
         }
         $fromTime = $filter->getFromTime();
         if ($fromTime !== null) {
-            $query->andWhere($query->expr()->gte(Log::FIELD_TIME_MICRO, $query->createNamedParameter($fromTime)));
+            $query->andWhere(
+                $query->expr()->gte(
+                    Log::FIELD_TIME_MICRO,
+                    $query->createNamedParameter((int) $fromTime->format('U'), Connection::PARAM_INT),
+                ),
+            );
         }
         $toTime = $filter->getToTime();
         if ($toTime !== null) {
             // Add +1 to the timestamp to ignore additional microseconds when comparing. UX stuff, you know ;)
-            $query->andWhere($query->expr()->lte(Log::FIELD_TIME_MICRO, $query->createNamedParameter($toTime + 1)));
+            $query->andWhere(
+                $query->expr()->lte(
+                    Log::FIELD_TIME_MICRO,
+                    $query->createNamedParameter(((int) $toTime->format('U')) + 1, Connection::PARAM_INT),
+                ),
+            );
         }
+
         $component = $filter->getComponent();
         if (!empty($component)) {
-            $query->andWhere($query->expr()->like(Log::FIELD_COMPONENT, $query->createNamedParameter("%$component%")));
+            $query->andWhere(
+                $query->expr()->like(
+                    Log::FIELD_COMPONENT,
+                    $query->createNamedParameter("%" . $query->escapeLikeWildcards($component) . "%"),
+                ),
+            );
+        }
+        if ('' !== $this->componentPrefix) {
+            $query->andWhere(
+                $query->expr()->like(
+                    Log::FIELD_COMPONENT,
+                    $query->createNamedParameter($query->escapeLikeWildcards($this->componentPrefix) . '%'),
+                ),
+            );
         }
 
         $query->orderBy($filter->getOrderField(), $filter->getOrderDirection());
@@ -115,7 +137,7 @@ class DatabaseReader implements Reader
 
         while (($row = $result->fetchNumeric())) {
             $row[5] = $row[5] === '' ? null : json_decode(substr($row[5], 2), true);
-            $logs[] = new Log($row[0], $row[1], $row[2], (int)$row[3], $row[4], $row[5]);
+            $logs[] = new Log($row[0], $row[1], $row[2], (int) $row[3], $row[4], $row[5]);
         }
         return $logs;
     }

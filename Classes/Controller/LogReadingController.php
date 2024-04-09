@@ -12,15 +12,13 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
-
-use function array_values;
+use TYPO3\CMS\Extbase\Property\TypeConverter\DateTimeConverter;
 
 class LogReadingController extends ActionController
 {
     use ModuleTemplate;
 
     protected LoggingConfigurationService $loggingConfigurationService;
-
     protected LogReaderFactory $logReaderFactory;
 
     public function injectLoggingConfigurationService(LoggingConfigurationService $loggingConfigurationService): void
@@ -50,6 +48,9 @@ class LogReadingController extends ActionController
                 $this->arguments->getArgument('filter')->getPropertyMappingConfiguration()->allowAllProperties();
             }
         }
+        $mappingConfig = $this->arguments['filter']->getPropertyMappingConfiguration();
+        $mappingConfig->forProperty('fromTime')->setTypeConverter(new DateTimeConverter());
+        $mappingConfig->forProperty('toTime')->setTypeConverter(new DateTimeConverter());
     }
 
     /**
@@ -65,16 +66,18 @@ class LogReadingController extends ActionController
 
         $readers = [];
         foreach ($filter->getWriters() as $writer) {
-            $readers[] = $this->logReaderFactory->fromWriter($writers->get($writer));
+            if ($writers->has($writer)) {
+                $readers[] = $this->logReaderFactory->fromWriter($writers->get($writer));
+            }
         }
         $readers = new ReaderCollection($readers);
         $logs = $readers->findByFilter($filter);
 
         $filter->results = $logs;
 
-        $this->view->assign('filter', $filter);
-
-        return $this->htmlResponse();
+        $moduleTemplate = $this->createModuleTemplate();
+        $moduleTemplate->assign('filter', $filter);
+        return $moduleTemplate->renderResponse();
     }
 
     protected function getBackendUser(): BackendUserAuthentication

@@ -27,18 +27,18 @@ class LoggingConfigurationService
     protected function getWriterFromConfig(array $configuration, Writers $writers, array $path = []): void
     {
         foreach ($configuration as $key => $value) {
-            $path[] = $key;
             if (is_array($value)) {
                 if ('processorConfiguration' === $key) {
                     continue;
                 }
                 if ('writerConfiguration' !== $key) {
+                    $path[] = $key;
                     $this->getWriterFromConfig($value, $writers, $path);
+                    array_pop($path);
                 } else {
                     $this->getWritersForLevel($value, $writers, $path);
                 }
             }
-            array_pop($path);
         }
     }
 

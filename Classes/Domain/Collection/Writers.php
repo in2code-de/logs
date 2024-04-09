@@ -8,6 +8,8 @@ use ArrayIterator;
 use CoStack\Logs\Domain\Model\Writer;
 use IteratorAggregate;
 
+use function array_key_exists;
+
 class Writers implements IteratorAggregate
 {
     /** @var array<Writer> */
@@ -29,8 +31,24 @@ class Writers implements IteratorAggregate
         return new ArrayIterator($this->writers);
     }
 
+    public function has(string $writer): bool
+    {
+        return array_key_exists($writer, $this->writers);
+    }
+
     public function get(string $writer): ?Writer
     {
         return $this->writers[$writer] ?? null;
+    }
+
+    public function getAvailableWriterKeys(): array
+    {
+        $keys = [];
+        foreach ($this->writers as $key => $writer) {
+            if (!$writer->isDisabled && !$writer->isDeprecationLogger) {
+                $keys[] = $key;
+            }
+        }
+        return $keys;
     }
 }

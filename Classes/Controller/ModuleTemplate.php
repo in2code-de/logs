@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace CoStack\Logs\Controller;
 
-use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Localization\LanguageService;
@@ -13,12 +12,10 @@ use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Extbase\Mvc\ExtbaseRequestParameters;
 use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Extbase\Mvc\Web\Routing\UriBuilder;
-use TYPO3Fluid\Fluid\View\ViewInterface;
 
 /**
  * @property Request $request
  * @property UriBuilder $uriBuilder
- * @property ViewInterface $view
  */
 trait ModuleTemplate
 {
@@ -38,8 +35,8 @@ trait ModuleTemplate
             'controller' => 'Deprecation',
         ],
     ];
-    private array $requireJsModules = [
-        'TYPO3/CMS/Logs/Module',
+    private array $javascriptModules = [
+        '@co-stack/logs/module.js',
     ];
 
     /**
@@ -66,19 +63,14 @@ trait ModuleTemplate
         $this->pageRenderer = $pageRenderer;
     }
 
-    protected function htmlResponse(string $html = null): ResponseInterface
-    {
-        return parent::htmlResponse($html ?? $this->renderModuleTemplate());
-    }
-
-    protected function renderModuleTemplate(): string
+    protected function createModuleTemplate(): \TYPO3\CMS\Backend\Template\ModuleTemplate
     {
         /** @var ExtbaseRequestParameters $extbase */
         $extbase = $this->request->getAttribute('extbase');
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
 
-        foreach ($this->requireJsModules as $requireJsModule) {
-            $this->pageRenderer->loadRequireJsModule($requireJsModule);
+        foreach ($this->javascriptModules as $javascriptModule) {
+            $this->pageRenderer->loadJavaScriptModule($javascriptModule);
         }
 
         $menuRegistry = $moduleTemplate->getDocHeaderComponent()->getMenuRegistry();
@@ -91,14 +83,13 @@ trait ModuleTemplate
             $menuItem->setHref($this->uriBuilder->uriFor($module['action'], null, $module['controller']));
             $menuItem->setActive(
                 $module['controller'] === $extbase->getControllerName()
-                && $module['action'] === $extbase->getControllerActionName()
+                && $module['action'] === $extbase->getControllerActionName(),
             );
             $menu->addMenuItem($menuItem);
         }
 
         $menuRegistry->addMenu($menu);
-        $moduleTemplate->setContent($this->view->render());
-        return $moduleTemplate->renderContent();
+        return $moduleTemplate;
     }
 
     private function getBackendUser(): BackendUserAuthentication

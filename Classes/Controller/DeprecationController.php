@@ -7,7 +7,7 @@ namespace CoStack\Logs\Controller;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Log\Writer\FileWriter;
-use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -75,9 +75,9 @@ class DeprecationController extends ActionController
             ];
         }
 
-        $this->view->assign('deprecations', $deprecations);
-
-        return $this->htmlResponse();
+        $moduleTemplate = $this->createModuleTemplate();
+        $moduleTemplate->assign('deprecations', $deprecations);
+        return $moduleTemplate->renderResponse();
     }
 
     /**
@@ -98,7 +98,7 @@ class DeprecationController extends ActionController
             $this->addFlashMessage(
                 LocalizationUtility::translate('error.log_file_not_writable', 'logs'),
                 LocalizationUtility::translate('error', 'logs'),
-                AbstractMessage::ERROR
+                ContextualFeedbackSeverity::ERROR,
             );
             $uri = $this->uriBuilder->uriFor('filter');
             return new RedirectResponse($uri);

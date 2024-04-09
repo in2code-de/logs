@@ -24,7 +24,7 @@
         "ext-json": "*",
         "ext-pdo": "*",
         "psr/log": "^2.0 || ^3.0",
-        "typo3/cms-core": "^12.4"
+        "typo3/cms-core": "^12.4 || ^13.0"
     },
     "config": {
         "vendor-dir": ".project/typo3/vendor",

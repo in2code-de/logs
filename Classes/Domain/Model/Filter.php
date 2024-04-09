@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace CoStack\Logs\Domain\Model;
 
 use CoStack\Logs\Domain\Collection\Writers;
+use DateTimeImmutable;
 use Psr\Log\LogLevel;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+
+use function array_key_exists;
 
 class Filter
 {
@@ -18,8 +21,8 @@ class Filter
     protected array $writers = [];
     protected string $requestId = '';
     protected string $level = LogLevel::NOTICE;
-    protected ?int $fromTime = null;
-    protected ?int $toTime = null;
+    protected ?DateTimeImmutable $fromTime = null;
+    protected ?DateTimeImmutable $toTime = null;
     protected bool $showData = false;
     protected string $component = '';
     protected bool $fullMessage = true;
@@ -57,7 +60,7 @@ class Filter
      */
     public function getWriters(): array
     {
-        return $this->writers;
+        return $this->writers ?: $this->availableWriters->getAvailableWriterKeys();
     }
 
     /**
@@ -95,7 +98,7 @@ class Filter
         $this->level = $level;
     }
 
-    public function getFromTime(): ?int
+    public function getFromTime(): ?DateTimeImmutable
     {
         return $this->fromTime;
     }
@@ -103,12 +106,12 @@ class Filter
     /**
      * @noinspection PhpUnused Required by Extbase to set property
      */
-    public function setFromTime(int $fromTime = null): void
+    public function setFromTime(DateTimeImmutable $fromTime = null): void
     {
         $this->fromTime = $fromTime;
     }
 
-    public function getToTime(): ?int
+    public function getToTime(): ?DateTimeImmutable
     {
         return $this->toTime;
     }
@@ -116,7 +119,7 @@ class Filter
     /**
      * @noinspection PhpUnused Required by Extbase to set property
      */
-    public function setToTime(int $toTime = null): void
+    public function setToTime(DateTimeImmutable $toTime = null): void
     {
         $this->toTime = $toTime;
     }

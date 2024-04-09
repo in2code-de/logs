@@ -17,15 +17,27 @@
 				<div class="form-wizards-wrap">
 					<div class="form-wizards-element">
 						<div class="input-group">
+							<f:variable name="value" value="{object.{property}}" />
 							<f:form.textfield property="{property}"
+											  value="{value -> f:format.date(format: 'H:i d-m-Y')}"
 											  id="tx_logs_filter_{property}"
 											  class="form-control form-control-adapt t3js-datetimepicker t3js-clearable"
 											  data="{lpignore: 'true', date-type:'datetime', date-offset:'0'}" />
+							<f:form.hidden property="{property}" value="{value -> f:format.date(format: 'Y-m-d\TH:i:sP')}" />
 							<span class="input-group-btn">
 								<label class="btn btn-default" for="tx_logs_filter_{property}">
 									<core:icon identifier="actions-edit-pick-date" />
 								</label>
 							</span>
+							<f:form.validationResults for="{objectName}.{property}">
+								<f:if condition="{validationResults.flattenedErrors}">
+									<span>
+										<f:for each="{validationResults.errors}" as="error">
+											{error.code}: {error}
+										</f:for>
+									</span>
+								</f:if>
+							</f:form.validationResults>
 						</div>
 					</div>
 				</div>
