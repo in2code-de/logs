@@ -2,3 +2,6 @@
 /.Build
 /.project/phars
 /composer.lock
+
+# Ignore dirs of future versions to ignore files when switching branches.
+/.project/typo3
