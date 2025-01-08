@@ -117,6 +117,16 @@ class DatabaseReader implements Reader
             );
         }
 
+        $message = $filter->getMessage();
+        if (!empty($message)) {
+            $query->andWhere(
+                $query->expr()->like(
+                    Log::FIELD_MESSAGE,
+                    $query->createNamedParameter("%" . $query->escapeLikeWildcards($message) . "%"),
+                ),
+            );
+        }
+
         $query->orderBy($filter->getOrderField(), $filter->getOrderDirection());
         $limit = $filter->getLimit();
         if ($limit > 0) {

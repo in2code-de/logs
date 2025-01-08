@@ -21,6 +21,7 @@ class Filter
     protected array $writers = [];
     protected string $requestId = '';
     protected string $level = LogLevel::NOTICE;
+    protected string $message = '';
     protected ?DateTimeImmutable $fromTime = null;
     protected ?DateTimeImmutable $toTime = null;
     protected bool $showData = false;
@@ -96,6 +97,16 @@ class Filter
     public function setLevel(string $level): void
     {
         $this->level = $level;
+    }
+
+    public function getMessage(): string
+    {
+        return $this->message;
+    }
+
+    public function setMessage(string $message): void
+    {
+        $this->message = $message;
     }
 
     public function getFromTime(): ?DateTimeImmutable

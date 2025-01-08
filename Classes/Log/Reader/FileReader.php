@@ -140,6 +140,12 @@ class FileReader implements Reader
             }
         }
 
+        if ('' !== $filter->getMessage()) {
+            if (!str_contains($rawEntry['message'], $filter->getMessage())) {
+                return null;
+            }
+        }
+
         $normalizeLevel = LogLevel::normalizeLevel($rawEntry['level']);
 
         if ('' !== $filter->getLevel()) {

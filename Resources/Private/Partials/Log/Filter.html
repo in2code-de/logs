@@ -15,6 +15,11 @@
 		</fieldset>
 		<fieldset class="form-section">
 			<div class="row">
+				<f:render partial="Log/Filter/Fields/Input" arguments="{label: 'filter.message', property: 'message'}" />
+			</div>
+		</fieldset>
+		<fieldset class="form-section">
+			<div class="row">
 				<div class="form-group col-sm-3">
 					<label>
 						<f:translate extensionName="logs" key="verbosity">verbosity</f:translate>
