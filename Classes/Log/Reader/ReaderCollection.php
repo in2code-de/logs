@@ -28,7 +28,9 @@ class ReaderCollection
     {
         $logs = [];
         foreach ($this->readers as $reader) {
-            $logs[] = $reader->findByFilter($filter);
+            if ($reader instanceof Reader) {
+                $logs[] = $reader->findByFilter($filter);
+            }
         }
         $logs = array_merge([], ...$logs);
         $orderField = lcfirst(GeneralUtility::underscoredToUpperCamelCase($filter->getOrderField()));
