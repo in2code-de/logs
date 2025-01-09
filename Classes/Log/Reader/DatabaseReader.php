@@ -104,7 +104,7 @@ class DatabaseReader implements Reader
             $query->andWhere(
                 $query->expr()->like(
                     Log::FIELD_COMPONENT,
-                    $query->createNamedParameter("%" . $query->escapeLikeWildcards($component) . "%"),
+                    $query->createNamedParameter('%' . $query->escapeLikeWildcards($component) . '%'),
                 ),
             );
         }
@@ -122,7 +122,7 @@ class DatabaseReader implements Reader
             $query->andWhere(
                 $query->expr()->like(
                     Log::FIELD_MESSAGE,
-                    $query->createNamedParameter("%" . $query->escapeLikeWildcards($message) . "%"),
+                    $query->createNamedParameter('%' . $query->escapeLikeWildcards($message) . '%'),
                 ),
             );
         }
