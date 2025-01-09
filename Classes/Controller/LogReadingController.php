@@ -67,7 +67,10 @@ class LogReadingController extends ActionController
         $readers = [];
         foreach ($filter->getWriters() as $writer) {
             if ($writers->has($writer)) {
-                $readers[] = $this->logReaderFactory->fromWriter($writers->get($writer));
+                $reader = $this->logReaderFactory->fromWriter($writers->get($writer));
+                if (null !== $reader) {
+                    $readers[] = $reader;
+                }
             }
         }
         $readers = new ReaderCollection($readers);
