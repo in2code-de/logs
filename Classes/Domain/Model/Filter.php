@@ -104,6 +104,9 @@ class Filter
         return $this->message;
     }
 
+    /**
+     * @noinspection PhpUnused Required by Extbase to set property
+     */
     public function setMessage(string $message): void
     {
         $this->message = $message;
