@@ -77,7 +77,7 @@ class DeprecationController extends ActionController
 
         $moduleTemplate = $this->createModuleTemplate();
         $moduleTemplate->assign('deprecations', $deprecations);
-        return $moduleTemplate->renderResponse();
+        return $moduleTemplate->renderResponse('Deprecation/Filter');
     }
 
     /**

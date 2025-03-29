@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace CoStack\Logs\Domain\Model;
 
 use CoStack\Logs\Domain\Collection\Writers;
-use DateTimeImmutable;
+use DateTime;
 use Psr\Log\LogLevel;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -22,8 +22,8 @@ class Filter
     protected string $requestId = '';
     protected string $level = LogLevel::NOTICE;
     protected string $message = '';
-    protected ?DateTimeImmutable $fromTime = null;
-    protected ?DateTimeImmutable $toTime = null;
+    protected ?DateTime $fromTime = null;
+    protected ?DateTime $toTime = null;
     protected bool $showData = false;
     protected string $component = '';
     protected bool $fullMessage = true;
@@ -112,7 +112,7 @@ class Filter
         $this->message = $message;
     }
 
-    public function getFromTime(): ?DateTimeImmutable
+    public function getFromTime(): ?DateTime
     {
         return $this->fromTime;
     }
@@ -120,12 +120,12 @@ class Filter
     /**
      * @noinspection PhpUnused Required by Extbase to set property
      */
-    public function setFromTime(DateTimeImmutable $fromTime = null): void
+    public function setFromTime(DateTime $fromTime = null): void
     {
         $this->fromTime = $fromTime;
     }
 
-    public function getToTime(): ?DateTimeImmutable
+    public function getToTime(): ?DateTime
     {
         return $this->toTime;
     }
@@ -133,7 +133,7 @@ class Filter
     /**
      * @noinspection PhpUnused Required by Extbase to set property
      */
-    public function setToTime(DateTimeImmutable $toTime = null): void
+    public function setToTime(DateTime $toTime = null): void
     {
         $this->toTime = $toTime;
     }

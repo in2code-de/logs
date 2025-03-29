@@ -8,6 +8,7 @@ use CoStack\Logs\Domain\Model\Filter;
 use CoStack\Logs\Factory\LogReaderFactory;
 use CoStack\Logs\Log\Reader\ReaderCollection;
 use CoStack\Logs\Service\LoggingConfigurationService;
+use DateTimeInterface;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -50,7 +51,9 @@ class LogReadingController extends ActionController
         }
         $mappingConfig = $this->arguments['filter']->getPropertyMappingConfiguration();
         $mappingConfig->forProperty('fromTime')->setTypeConverter(new DateTimeConverter());
+        $mappingConfig->forProperty('fromTime')->setTypeConverterOption(DateTimeConverter::class, DateTimeConverter::CONFIGURATION_DATE_FORMAT, DateTimeInterface::ATOM);
         $mappingConfig->forProperty('toTime')->setTypeConverter(new DateTimeConverter());
+        $mappingConfig->forProperty('toTime')->setTypeConverterOption(DateTimeConverter::class, DateTimeConverter::CONFIGURATION_DATE_FORMAT, DateTimeInterface::ATOM);
     }
 
     /**
@@ -80,7 +83,7 @@ class LogReadingController extends ActionController
 
         $moduleTemplate = $this->createModuleTemplate();
         $moduleTemplate->assign('filter', $filter);
-        return $moduleTemplate->renderResponse();
+        return $moduleTemplate->renderResponse('LogReading/Filter');
     }
 
     protected function getBackendUser(): BackendUserAuthentication

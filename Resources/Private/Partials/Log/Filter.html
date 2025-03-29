@@ -4,7 +4,7 @@
 	<h1>
 		<f:translate extensionName="logs" key="filter">filter</f:translate>
 	</h1>
-	<f:form action="filter" object="{filter}" objectName="filter" style="margin-bottom:15px;" additionalAttributes="{autocomplete: 'off'}">
+	<f:form action="filter" object="{filter}" objectName="filter" style="margin-bottom:15px;" additionalAttributes="{autocomplete: 'off'}" name="filter">
 		<fieldset class="form-section">
 			<div class="row">
 				<f:render partial="Log/Filter/Fields/Input" arguments="{label: 'filter.request_id', property: 'requestId'}" />
