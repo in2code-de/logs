@@ -13,3 +13,8 @@ services:
 
   CoStack\Logs\Log\Reader\ReaderCollection:
     factory: [ '@CoStack\Logs\Factory\CollectionFactory', 'createReaderCollection' ]
+
+  CoStack\Logs\EventListener\BootCompletedListener:
+    tags:
+      - name: event.listener
+        event: TYPO3\CMS\Core\Core\Event\BootCompletedEvent

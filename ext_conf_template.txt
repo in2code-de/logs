@@ -1,2 +1,5 @@
 # cat=basic; type=options[LLL:EXT:logs/Resources/Private/Language/locallang.ext_conf.xlf:module_tools=tools, LLL:EXT:logs/Resources/Private/Language/locallang.ext_conf.xlf:module_system=system, LLL:EXT:logs/Resources/Private/Language/locallang.ext_conf.xlf:module_disabled=disable]; label=LLL:EXT:logs/Resources/Private/Language/locallang.ext_conf.xlf:module_config
 moduleConfig = tools
+
+# This is here to prevent TYPO3 from deleting the values set in the Backend. (Absing this as configuration storage)
+settings =

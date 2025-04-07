@@ -34,6 +34,10 @@ trait ModuleTemplate
             'action' => 'filter',
             'controller' => 'Deprecation',
         ],
+        'LLL:EXT:logs/Resources/Private/Language/locallang.xlf:settings' => [
+            'action' => 'show',
+            'controller' => 'Settings',
+        ],
     ];
     private array $javascriptModules = [
         '@co-stack/logs/module.js',

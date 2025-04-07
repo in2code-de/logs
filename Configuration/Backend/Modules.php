@@ -5,6 +5,7 @@ declare(strict_types=1);
 use CoStack\Logs\Controller\DeprecationController;
 use CoStack\Logs\Controller\LogErasingController;
 use CoStack\Logs\Controller\LogReadingController;
+use CoStack\Logs\Controller\SettingsController;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -35,6 +36,10 @@ return [
             DeprecationController::class => [
                 'filter',
                 'delete'
+            ],
+            SettingsController::class => [
+                'show',
+                'update'
             ],
         ],
     ],

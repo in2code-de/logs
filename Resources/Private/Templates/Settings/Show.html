@@ -1,0 +1,40 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+	<f:layout name="Module"/>
+
+	<f:section name="Content">
+
+		<f:flashMessages/>
+
+		<p><f:format.nl2br><f:translate key="settings.explanation" /></f:format.nl2br></p>
+
+		<f:form action="update" objectName="logSettings" object="{logSettings}" method="post">
+			<f:for each="{logSettings.entries}" as="entry" key="key">
+				<fieldset class="form-section">
+					<div class="row">
+						<div class="form-group col-md-12">
+							<label for="{key}-value" class="form-label">
+								{entry.name}
+							</label>
+							<p class="text-body-secondary">
+								<f:translate key="settings.configured" />: {configuredLogValues.{key}.value}<br />
+								<f:translate key="settings.effective" />: {effectiveLogValues.{key}.value}
+							</p>
+							<div class="form-control-wrap" style="max-width: 200px">
+								<f:form.select property="entries.{key}.value" options="{logLevels}" id="{key}-value"
+											   class="form-select"/>
+							</div>
+						</div>
+					</div>
+				</fieldset>
+			</f:for>
+
+			<fieldset class="form-section">
+				<div class="row">
+					<div class="form-group col-md-2">
+						<f:form.submit value="{f:translate(id: 'submit')}" class="btn btn-primary"/>
+					</div>
+				</div>
+			</fieldset>
+		</f:form>
+	</f:section>
+</html>

@@ -66,6 +66,24 @@
 			<trans-unit id="deprecations">
 				<source>Deprecations</source>
 			</trans-unit>
+			<trans-unit id="settings">
+				<source>Settings</source>
+			</trans-unit>
+			<trans-unit id="settings.configured">
+				<source>configured</source>
+			</trans-unit>
+			<trans-unit id="settings.effective">
+				<source>effective</source>
+			</trans-unit>
+			<trans-unit id="settings.explanation">
+				<source xml:space="preserve">
+					You can override the log level of all configured log writers here.
+					Bear in mind, that all writers for all log levels will be merged.
+					If you have multiple writers of the same type with different configuration (e.g. FileWriter log file), it will only use the configuration of the last writer.
+
+					If overriding a log level does not change the effective value, then there is some code which overrides it again after EXT:logs applied its settings.
+				</source>
+			</trans-unit>
 
 			<trans-unit id="delete">
 				<source>Delete</source>
@@ -85,6 +103,10 @@
 			</trans-unit>
 			<trans-unit id="error.log_file_not_writable">
 				<source>Could not create a new log file</source>
+			</trans-unit>
+
+			<trans-unit id="submit">
+				<source>Submit</source>
 			</trans-unit>
 		</body>
 	</file>
