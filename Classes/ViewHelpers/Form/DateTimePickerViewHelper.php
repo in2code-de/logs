@@ -5,15 +5,16 @@ declare(strict_types=1);
 namespace CoStack\Logs\ViewHelpers\Form;
 
 use DateTimeInterface;
+use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
-use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Fluid\ViewHelpers\Form\AbstractFormFieldViewHelper;
 
 use function array_unique;
+use function class_exists;
 use function htmlspecialchars;
 use function json_encode;
 
@@ -76,7 +77,8 @@ class DateTimePickerViewHelper extends AbstractFormFieldViewHelper
         $html[] = $tagContent;
         $html[] = '<input type="hidden" name="' . $name . '" value="' . $htmlSafeValue . '" />';
         $html[] = '<button class="btn btn-default" aria-label="' . $buttonAriaLabelEscaped . '" type="button" data-global-event="click" data-action-focus="#' . $id . '">';
-        $html[] = $this->iconFactory->getIcon('actions-edit-pick-date', IconSize::SMALL)->render();
+        $iconSize = class_exists(IconSize::class) ? IconSize::SMALL : Icon::SIZE_SMALL;
+        $html[] = $this->iconFactory->getIcon('actions-edit-pick-date', $iconSize)->render();
         $html[] = '</button>';
         return implode("\n", $html);
     }
