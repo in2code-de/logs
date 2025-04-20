@@ -16,7 +16,11 @@ class LogSettingsRepository
     {
         $entries = [];
         $extConf = $this->extensionConfiguration->get('logs');
-        foreach ($extConf['settings'] ?? [] as $name => $value) {
+        // Set to empty array if it was never set
+        if (!is_array($extConf['settings'])) {
+            $extConf['settings'] = [];
+        }
+        foreach ($extConf['settings'] as $name => $value) {
             $entries[hash('sha256', $name)] = new LogSetting($name, $value);
         }
         return new LogSettings($entries);
