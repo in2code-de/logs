@@ -171,12 +171,17 @@ class FileReader implements Reader
             $data = json_decode($rawEntry['data'] ?? '[]', true, 512, JSON_THROW_ON_ERROR);
         }
 
+        $message = $rawEntry['message'];
+        if (!$filter->isFullMessage()) {
+            $message = substr($message, 0, 120) . '...';
+        }
+
         return new Log(
             $rawEntry['requestId'],
             (float) $logDate->format('U.u'),
             $rawEntry['component'],
             $normalizeLevel,
-            $rawEntry['message'],
+            $message,
             $data,
         );
     }
