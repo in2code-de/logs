@@ -8,12 +8,12 @@
 		<p><f:format.nl2br><f:translate key="settings.explanation" /></f:format.nl2br></p>
 
 		<f:form action="update" objectName="logSettings" object="{logSettings}" method="post">
-			<f:for each="{logSettings.entries}" as="entry" key="key">
+			<f:for each="{configuredLogValues}" as="configuredLogValue" key="key">
 				<fieldset class="form-section">
 					<div class="row">
 						<div class="form-group col-md-12">
 							<label for="{key}-value" class="form-label">
-								{entry.name}
+								{configuredLogValue.name}
 							</label>
 							<p class="text-body-secondary">
 								<f:translate key="settings.configured" />: {configuredLogValues.{key}.value}<br />
