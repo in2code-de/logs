@@ -7,6 +7,8 @@ namespace CoStack\Logs\EventListener;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Utility\ArrayUtility;
 
+use function is_array;
+
 class BootCompletedListener
 {
     public function __construct(
@@ -17,6 +19,11 @@ class BootCompletedListener
     {
         $GLOBALS['TYPO3_CONF_VARS']['LOG_BACKUP'] = $GLOBALS['TYPO3_CONF_VARS']['LOG'];
         $settings = $this->extensionConfiguration->get('logs', 'settings');
+
+        // Not an array in case no settings were set since installation. Safe to skip.
+        if (!is_array($settings)) {
+            return;
+        }
 
         foreach ($settings as $path => $level) {
             if ($level === '_none') {
