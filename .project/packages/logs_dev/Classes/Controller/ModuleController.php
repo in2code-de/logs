@@ -52,7 +52,7 @@ class ModuleController extends ActionController implements LoggerAwareInterface
 
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
         $moduleTemplate->assign('deprecationLoggingEnabled', $deprecationLoggingEnabled);
-        return $moduleTemplate->renderResponse();
+        return $moduleTemplate->renderResponse('Index');
     }
 
     /**

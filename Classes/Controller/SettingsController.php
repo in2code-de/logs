@@ -43,7 +43,7 @@ class SettingsController extends ActionController
         $moduleTemplate->assign('configuredLogValues', $configuredLogValues);
         $moduleTemplate->assign('effectiveLogValues', $effectiveLogValues);
         $moduleTemplate->assign('logLevels', array_merge(['_none' => 'do not change'], self::LOG_LEVELS));
-        return $moduleTemplate->renderResponse();
+        return $moduleTemplate->renderResponse('Settings/Show');
     }
 
     public function updateAction(array $logSettings): ResponseInterface
