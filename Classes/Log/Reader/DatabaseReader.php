@@ -146,7 +146,12 @@ class DatabaseReader implements Reader
         $logs = [];
 
         while (($row = $result->fetchNumeric())) {
-            $row[5] = $row[5] === '' ? null : json_decode(substr($row[5], 2), true);
+            $data = $row[5];
+            // Pre v13 format which is always prefixed with the string '- '
+            if (str_starts_with($data, '- {')) {
+                $data = substr($row[5], 2);
+            }
+            $row[5] = $row[5] === '' ? null : json_decode($data, true);
             $logs[] = new Log($row[0], $row[1], $row[2], (int) $row[3], $row[4], $row[5]);
         }
         return $logs;
