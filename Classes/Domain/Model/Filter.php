@@ -120,7 +120,7 @@ class Filter
     /**
      * @noinspection PhpUnused Required by Extbase to set property
      */
-    public function setFromTime(DateTime $fromTime = null): void
+    public function setFromTime(?DateTime $fromTime = null): void
     {
         $this->fromTime = $fromTime;
     }
@@ -133,7 +133,7 @@ class Filter
     /**
      * @noinspection PhpUnused Required by Extbase to set property
      */
-    public function setToTime(DateTime $toTime = null): void
+    public function setToTime(?DateTime $toTime = null): void
     {
         $this->toTime = $toTime;
     }

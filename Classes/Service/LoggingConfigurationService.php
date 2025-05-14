@@ -13,7 +13,7 @@ use function is_array;
 
 class LoggingConfigurationService
 {
-    public function getWriters(array $customWriterConfig = null): Writers
+    public function getWriters(?array $customWriterConfig = null): Writers
     {
         $writerConfig = $customWriterConfig ?? $GLOBALS['TYPO3_CONF_VARS']['LOG'] ?? [];
 

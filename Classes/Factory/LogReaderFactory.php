@@ -21,7 +21,7 @@ class LogReaderFactory
         DatabaseWriter::class => DatabaseReader::class,
     ];
 
-    public function fromWriter(Writer $writer = null): ?Reader
+    public function fromWriter(?Writer $writer = null): ?Reader
     {
         if (null === $writer) {
             return null;

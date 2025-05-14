@@ -42,7 +42,7 @@ class CollectionFactory
      * @noinspection PhpUnused Used as factory for the injection of EraserCollection
      * @throws JsonException
      */
-    public function createEraserCollection(array $customConfiguration = null): EraserCollection
+    public function createEraserCollection(?array $customConfiguration = null): EraserCollection
     {
         $erasers = $this->createObjects(self::WRITER_ERASER_MAPPING, $customConfiguration);
         return new EraserCollection(array_values($erasers));
@@ -52,7 +52,7 @@ class CollectionFactory
      * @noinspection PhpUnused Used as factory for the injection of ReaderCollection
      * @throws JsonException
      */
-    public function createReaderCollection(array $customConfiguration = null): ReaderCollection
+    public function createReaderCollection(?array $customConfiguration = null): ReaderCollection
     {
         $readers = $this->createObjects(self::WRITER_READER_MAPPING, $customConfiguration);
         return new ReaderCollection(array_values($readers));
