@@ -4,15 +4,14 @@
 
 ## Introduction
 
-Finally, a backend module to read from the TYPO3 logging API **and** a deprecation log reader.
+Finally, a backend module to read from the TYPO3 Logging API **and** a deprecation log reader.
 
-Notice: This extension currently supports just log tables.
-If you need a special log reader (e.g. file or syslog) feel free
-to contact me or create a pull request with your proposal ;)
+Currently, only logs written by the DatabaseWriter and FileWriter are supported for reading.
+If you need a special log reader feel free to contact me or create a pull request with your proposal ;)
 
 ## Basic Usage
 
-The logging API exists for a long time, but there is no nice way to read
+The TYPO3 Logging API exists for a long time, but *hasn't been* a nice way to read
 those logs if the user has no direct access to the database or files.
 
 Backend module created - problem solved!
@@ -24,16 +23,17 @@ destinations (tables, files, etc.)
 
 ## TYPO3 & PHP compatibility
 
-The current major version 3.1 requires PHP 7.1 or higher and support TYPO3 version 9 and 10.
+| EXT:logs | TYPO3     | PHP     |
+|----------|-----------|---------|
+| v5       | v12 & v13 | \>= 8.1 |
+| v4       | v11       | \>= 7.4 |
+| v3       | v9 & v10  | \>= 7.2 |
 
-For versions supporting older PHP and / or TYPO3 versions please use the previous tags. Keep in mind, that these are not
-actively supported, and you should strongly consider upgrading your TYPO3 installation.
 
 ## TODO
 
 * Register as devlog
 * Identify and fix that one bug that sometimes won't delete a log entry
-* Add a log writer filter (to deselect log readers/erasers) #4
 
 ## Known issues
 
