@@ -30,6 +30,7 @@ class Filter
     protected int $limit = 150;
     protected string $orderField = Log::FIELD_TIME_MICRO;
     protected string $orderDirection = self::SORTING_DESC;
+    protected bool $interpolate = false;
 
     /**
      * @noinspection PhpUnused Required by Fluid to get property
@@ -216,6 +217,19 @@ class Filter
     public function setOrderDirection(string $orderDirection): void
     {
         $this->orderDirection = $orderDirection;
+    }
+
+    public function isInterpolate(): bool
+    {
+        return $this->interpolate;
+    }
+
+    /**
+     * @noinspection PhpUnused Required by Extbase to set property
+     */
+    public function setInterpolate(bool $interpolate): void
+    {
+        $this->interpolate = $interpolate;
     }
 
     /**

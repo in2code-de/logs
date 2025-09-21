@@ -11,6 +11,13 @@
 		<label for="tx_logs_filter_{property}">
 			<f:translate extensionName="logs" key="{label}">{label}</f:translate>
 		</label>
+		<f:if condition="{hint}">
+			<div class="formengine-field-item">
+				<p class="text-body-secondary">
+					<f:translate extensionName="logs" key="{hint}">{hint}</f:translate>
+				</p>
+			</div>
+		</f:if>
 		<div class="formengine-field-item">
 			<div class="form-control-wrap" style="max-width: 204px">
 				<div class="form-wizards-wrap">

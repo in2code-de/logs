@@ -11,6 +11,8 @@ If you need a special log reader feel free to contact me or create a pull reques
 
 ## Basic Usage
 
+![Screenshot of the EXT:logs backend module](Documentation/_res/backend_module.png)
+
 The TYPO3 Logging API exists for a long time, but *hasn't been* a nice way to read
 those logs if the user has no direct access to the database or files.
 

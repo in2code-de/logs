@@ -56,7 +56,7 @@ class DatabaseReader implements Reader
         if (!$filter->isFullMessage()) {
             $selectFields[4] = 'CONCAT(LEFT(' . $selectFields[4] . ' , 120), "...") as message';
         }
-        if (!$filter->isShowData()) {
+        if (!$filter->isShowData() && !$filter->isInterpolate()) {
             $selectFields[5] = '"- {}"';
         }
         $query->selectLiteral(...$selectFields);
@@ -134,14 +134,14 @@ class DatabaseReader implements Reader
         }
         $result = $query->executeQuery();
 
-        return $this->fetchLogsFromResult($result);
+        return $this->fetchLogsFromResult($result, $filter);
     }
 
     /**
      * @return Log[]
      * @throws Exception
      */
-    protected function fetchLogsFromResult(Result $result): array
+    protected function fetchLogsFromResult(Result $result, Filter $filter): array
     {
         $logs = [];
 
@@ -152,8 +152,25 @@ class DatabaseReader implements Reader
                 $data = substr($row[5], 2);
             }
             $row[5] = $row[5] === '' ? null : json_decode($data, true);
+            if ($filter->isInterpolate()) {
+                $row[4] = $this->interpolate($row[4], $row[5] ?? []);
+            }
+            if ($filter->isShowData()) {
+                $row[5] = null;
+            }
             $logs[] = new Log($row[0], $row[1], $row[2], (int) $row[3], $row[4], $row[5]);
         }
         return $logs;
+    }
+
+    protected function interpolate(string $message, array $context): string
+    {
+        $replace = [];
+        foreach ($context as $key => $val) {
+            if (!is_array($val) && (!is_object($val) || method_exists($val, '__toString'))) {
+                $replace['{' . $key . '}'] = $val;
+            }
+        }
+        return strtr($message, $replace);
     }
 }

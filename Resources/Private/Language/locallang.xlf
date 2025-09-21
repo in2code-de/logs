@@ -20,6 +20,9 @@
 			<trans-unit id="filter.full_message">
 				<source>Show full messages</source>
 			</trans-unit>
+			<trans-unit id="filter.interpolate">
+				<source>Replace message placeholders</source>
+			</trans-unit>
 			<trans-unit id="filter.limit">
 				<source>Limit</source>
 			</trans-unit>
@@ -38,6 +41,9 @@
 			<trans-unit id="filter.message">
 				<source>Message</source>
 			</trans-unit>
+			<trans-unit id="filter.message.hint">
+				<source>The message filter applies before placeholders are replaced.</source>
+			</trans-unit>
 			<trans-unit id="filter.order_direction">
 				<source>Order direction</source>
 			</trans-unit>
@@ -48,8 +54,8 @@
 				<source>Ascending</source>
 			</trans-unit>
 
-			<trans-unit id="verbosity">
-				<source>Verbosity</source>
+			<trans-unit id="options">
+				<source>options</source>
 			</trans-unit>
 			<trans-unit id="search">
 				<source>Search</source>

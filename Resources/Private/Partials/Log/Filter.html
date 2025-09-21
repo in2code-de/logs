@@ -15,14 +15,14 @@
 		</fieldset>
 		<fieldset class="form-section">
 			<div class="row">
-				<f:render partial="Log/Filter/Fields/Input" arguments="{label: 'filter.message', property: 'message'}" />
+				<f:render partial="Log/Filter/Fields/Input" arguments="{label: 'filter.message', property: 'message', hint: 'filter.message.hint'}" />
 			</div>
 		</fieldset>
 		<fieldset class="form-section">
 			<div class="row">
 				<div class="form-group col-sm-3">
 					<label>
-						<f:translate extensionName="logs" key="verbosity">verbosity</f:translate>
+						<f:translate extensionName="logs" key="options">options</f:translate>
 					</label>
 					<div class="checkbox">
 						<label for="tx_logs_filter_show_data">
@@ -34,6 +34,12 @@
 						<label for="tx_logs_filter_full_message">
 							<f:form.checkbox property="fullMessage" value="1" id="tx_logs_filter_full_message" />
 							<f:translate extensionName="logs" key="filter.full_message">crop message</f:translate>
+						</label>
+					</div>
+					<div class="checkbox">
+						<label for="tx_logs_filter_interpolate">
+							<f:form.checkbox property="interpolate" value="1" id="tx_logs_filter_interpolate" />
+							<f:translate extensionName="logs" key="filter.interpolate">interpolate</f:translate>
 						</label>
 					</div>
 				</div>
