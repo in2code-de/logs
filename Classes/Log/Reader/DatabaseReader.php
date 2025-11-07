@@ -155,7 +155,7 @@ class DatabaseReader implements Reader
             if ($filter->isInterpolate()) {
                 $row[4] = $this->interpolate($row[4], $row[5] ?? []);
             }
-            if ($filter->isShowData()) {
+            if (!$filter->isShowData()) {
                 $row[5] = null;
             }
             $logs[] = new Log($row[0], $row[1], $row[2], (int) $row[3], $row[4], $row[5]);
