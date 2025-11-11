@@ -22,12 +22,22 @@ help:
 	{ lastLine = $$0 }' $(MAKEFILE_LIST)
 
 ## Start the project in DDEV
+install:
+	ddev config --auto
+	ddev composer install
+	$(MAKE) start
+
+## Start the project in DDEV
 start:
 	ddev start
 
 ## Shut down the project
 stop:
 	ddev poweroff
+
+# Remove the project from DDEV
+delete:
+	ddev delete
 
 ## Create a bash process in the main app container
 bash:
