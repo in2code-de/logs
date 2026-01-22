@@ -1,3 +1,11 @@
+> **📦 Migration Notice**  
+> This package is a fork from https://gitlab.com/co-stack.com/co-stack.com/typo3-extensions/logs
+> It is now maintained by [in2code GmbH](https://www.in2code.de).
+>
+> - **Old location:** `gitlab.com/co-stack.com/co-stack.com/typo3-extensions/logs`
+> - **New location:** `github.com/in2code-de/logs`
+> - **Composer name:** `co-stack/logs` (unchanged)
+
 # CoStack.Logs
 
 [![pipeline status](https://gitlab.com/co-stack.com/co-stack.com/typo3-extensions/logs/badges/master/pipeline.svg)](https://gitlab.com/co-stack.com/co-stack.com/typo3-extensions/logs/pipelines)
